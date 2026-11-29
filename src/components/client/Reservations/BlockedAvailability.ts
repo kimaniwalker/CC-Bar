@@ -22,11 +22,6 @@ export const BLOCKED_AVAILABILITY: BlockedAvailability[] = [
     reason: "Private Booking",
   },
   {
-    type: "date",
-    date: "2026-11-28",
-    reason: "Booked",
-  },
-  {
     type: "time",
     date: "2026-12-12",
     afterTime: "16:00:00",
@@ -66,6 +61,12 @@ export const BLOCKED_AVAILABILITY: BlockedAvailability[] = [
     startTime: "12:00:00",
     endTime: "17:00:00",
     reason: "Jonquil Private Booking",
+  },
+  {
+    type: "time",
+    date: "2026-12-18",
+    afterTime: "18:00:00",
+    reason: "Krystyna Friendsmas Event",
   },
 
   // Block all Sundays (dayOfWeek 0 = Sunday)
