@@ -91,6 +91,7 @@ export const LandingPageForm = ({
       guests: themeConfig.defaultGuests,
       activities: [],
       addOns: [],
+      cateringPreferences: [],
     },
   });
 
@@ -146,8 +147,8 @@ export const LandingPageForm = ({
     // 2 People
     if (numberOfGuests === 2) {
       return {
-        basePrice: 40 * numberOfGuests,
-        pricePerPerson: 40,
+        basePrice: 42.5 * numberOfGuests,
+        pricePerPerson: 42.5,
         isSpecial: true,
         specialName: "Couples Experience",
       };
@@ -496,9 +497,6 @@ export const LandingPageForm = ({
                   fieldName="activities"
                   options={Activities.map((activity) => activity.label)}
                 />
-                <p className="mt-2 text-xs text-neutral-500">
-                  Choose candle making, body butter, or room spray
-                </p>
               </div>
 
               {/* Catering Request Section */}
@@ -777,7 +775,7 @@ export const LandingPageForm = ({
                   <Text size="xs" className="text-white/50">
                     {hasActiveSpecial
                       ? `${numberOfGuests} people + 1 activity each`
-                      : `$${pricing.pricePerPerson} × ${numberOfGuests} ${numberOfGuests > 1 ? "guests" : "guest"}`}
+                      : `$${pricing.pricePerPerson.toFixed(2)} × ${numberOfGuests} ${numberOfGuests > 1 ? "guests" : "guest"}`}
                   </Text>
                 </div>
                 <Text size="md" className="font-semibold">

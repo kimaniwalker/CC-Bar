@@ -249,7 +249,7 @@ export default async function Reservations() {
               <ul className="space-y-2 text-sm sm:text-base">
                 <li className="flex items-start gap-2">
                   <span className="text-green-600 mt-1">✓</span>
-                  <span>2 custom 8oz candles + 1 additional activity</span>
+                  <span>2 custom 8oz candles + 2 additional activities</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-600 mt-1">✓</span>
