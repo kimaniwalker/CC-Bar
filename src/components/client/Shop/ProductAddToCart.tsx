@@ -6,6 +6,7 @@ import {
   ProductAvailabilityStatus,
   ProductOptionGroups,
   ProductOptions,
+  RecipeIngredientCartItem,
 } from "@/types/Product";
 import { useState, useMemo } from "react";
 import { useCart } from "../Cart/CartContext";
@@ -34,8 +35,14 @@ type SelectedOption = {
 
 export const ProductAddToCart = ({
   product,
+  recipe,
 }: {
   product: ProductWithOptions;
+  recipe?: {
+    id: string;
+    name: string;
+    ingredients: RecipeIngredientCartItem[];
+  };
 }) => {
   const [selectedOptions, setSelectedOptions] = useState<
     Record<string, string | string[]>
@@ -100,6 +107,7 @@ export const ProductAddToCart = ({
         selectedOptions={selectedOptions}
         readableOptions={getReadableSelectedOptions()}
         optionGroups={optionGroups}
+        recipe={recipe}
       />
     </div>
   );
@@ -110,11 +118,17 @@ export const AddToCartButton = ({
   selectedOptions,
   readableOptions,
   optionGroups,
+  recipe,
 }: {
   product: ProductWithOptions;
   selectedOptions: Record<string, string | string[]>;
   readableOptions: Record<string, SelectedOption>;
   optionGroups: (ProductOptionGroups & { product_options: ProductOptions[] })[];
+  recipe?: {
+    id: string;
+    name: string;
+    ingredients: RecipeIngredientCartItem[];
+  };
 }) => {
   const { addToCart, removeFromCart, cart } = useCart();
 
@@ -143,9 +157,12 @@ export const AddToCartButton = ({
     () => ({
       ...product,
       selected_options: hasRequiredSelections ? readableOptions : undefined,
+      recipe_id: recipe?.id,
+      recipe_name: recipe?.name,
+      recipe_ingredients: recipe?.ingredients,
       quantity: 1,
     }),
-    [product, readableOptions, hasRequiredSelections],
+    [product, readableOptions, hasRequiredSelections, recipe],
   );
 
   // Find if THIS EXACT product + options combo is in cart
@@ -161,7 +178,10 @@ export const AddToCartButton = ({
 
   const activeStock = product.stock ?? 0;
   const product_availability_status = getStockStatus(activeStock);
-  const canAddMoreToCart = cartProductQuantity < activeStock;
+  const totalProductQuantity = cart
+    .filter((item) => item.id === product.id)
+    .reduce((sum, item) => sum + item.quantity, 0);
+  const canAddMoreToCart = totalProductQuantity < activeStock;
   const canAddToCart =
     hasRequiredSelections &&
     product_availability_status !== ProductAvailabilityStatus.OUT_OF_STOCK &&

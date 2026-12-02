@@ -1,3 +1,5 @@
+import { ProductWithOptions } from "./Product";
+
 export type Ingredients = {
   id: string;
   name: string;
@@ -25,4 +27,25 @@ export type RecipeIngredients = {
   recipe_id: string;
   ingredient_id: string;
   percentage: number;
+};
+
+export type RecipeIngredient = {
+  percentage: number;
+  ingredients: {
+    id: string;
+    name: string;
+    ingredient_type?: string;
+    unit?: string;
+    cost?: number;
+    stock?: number;
+    active?: boolean;
+  } | null;
+};
+
+export type RecipeDetailsProps = {
+  id: string;
+  name: string;
+  product: ProductWithOptions | null;
+  created_at?: string;
+  recipe_ingredients: RecipeIngredient[];
 };

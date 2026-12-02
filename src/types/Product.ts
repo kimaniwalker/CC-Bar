@@ -67,6 +67,13 @@ type SelectedOption = {
   priceAdjustment: number;
 };
 
+export type RecipeIngredientCartItem = {
+  type?: string;
+  name: string;
+  percentage: number;
+  unit?: string;
+};
+
 export type CartProduct = Product & {
   quantity: number;
   selected_options?: Record<string, SelectedOption>;
@@ -74,6 +81,9 @@ export type CartProduct = Product & {
     product_options: ProductOptions[];
   })[];
   custom_message?: string;
+  recipe_id?: string;
+  recipe_name?: string;
+  recipe_ingredients?: RecipeIngredientCartItem[];
 };
 
 export enum ProductAvailabilityStatus {

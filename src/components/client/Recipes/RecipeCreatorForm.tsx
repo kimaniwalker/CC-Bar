@@ -6,6 +6,8 @@ import {
   createNewRecipe,
   type CreateNewRecipeInput,
 } from "@/utils/Recipes/createNewRecipe";
+import { getUserByEmail } from "@/utils/User/getUserByEmail";
+import { getProducts } from "@/utils/Shop/getProducts";
 
 const ingredientTypes: Ingredients["ingredient_type"][] = [
   "fragrance",
@@ -27,6 +29,11 @@ type RecipePayload = {
 type RecipeCreatorFormProps = {
   initialRecipe: Recipes;
   initialIngredient: IngredientDraft;
+};
+
+type ProductOption = {
+  id: string;
+  name: string;
 };
 
 function buildRecipePayload(
@@ -112,6 +119,9 @@ export function RecipeCreatorForm({
   initialIngredient,
 }: RecipeCreatorFormProps) {
   const [recipe, setRecipe] = useState<Recipes>(initialRecipe);
+  const [userEmail, setUserEmail] = useState("");
+  const [resolvedUserId, setResolvedUserId] = useState("");
+  const [products, setProducts] = useState<ProductOption[]>([]);
   const [ingredients, setIngredients] = useState<IngredientDraft[]>([
     initialIngredient,
   ]);
@@ -129,6 +139,35 @@ export function RecipeCreatorForm({
       setIngredients([createIngredientDraft()]);
     }
   }, [initialIngredient.id, initialRecipe.id]);
+
+  useEffect(() => {
+    let isActive = true;
+
+    const loadProducts = async () => {
+      try {
+        const data = await getProducts();
+
+        if (!isActive) {
+          return;
+        }
+
+        setProducts(
+          data.map((product) => ({
+            id: product.id,
+            name: product.name,
+          })),
+        );
+      } catch (error) {
+        console.error("Failed to load products:", error);
+      }
+    };
+
+    void loadProducts();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   const updateRecipeField = <K extends keyof Recipes>(
     field: K,
@@ -171,12 +210,32 @@ export function RecipeCreatorForm({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const payload = buildCreateRecipeInput(recipe, ingredients);
 
     setSubmitError(null);
 
     startTransition(async () => {
       try {
+        const email = userEmail.trim();
+
+        if (!email) {
+          throw new Error("Please enter a user email");
+        }
+
+        const matchedUser = await getUserByEmail(email);
+
+        if (!matchedUser?.id) {
+          throw new Error("No user profile found for that email");
+        }
+
+        const recipeForSave: Recipes = {
+          ...recipe,
+          user_id: matchedUser.id,
+        };
+
+        setRecipe(recipeForSave);
+        setResolvedUserId(matchedUser.id);
+
+        const payload = buildCreateRecipeInput(recipeForSave, ingredients);
         const savedPayload = await createNewRecipe(payload);
 
         setSubmittedPayload(savedPayload);
@@ -190,6 +249,8 @@ export function RecipeCreatorForm({
 
   const resetForm = () => {
     setRecipe(createRecipeDraft());
+    setUserEmail("");
+    setResolvedUserId("");
     setIngredients([createIngredientDraft()]);
     setSubmittedPayload(null);
     setSubmitError(null);
@@ -238,10 +299,10 @@ export function RecipeCreatorForm({
               </div>
               <div className="rounded-3xl border border-white/10 bg-white/5 p-4">
                 <p className="text-xs uppercase tracking-[0.24em] text-neutral-400">
-                  Ingredient rows
+                  User ID
                 </p>
-                <p className="mt-2 text-3xl font-semibold text-white">
-                  {ingredients.length}
+                <p className="mt-2 break-all text-sm font-medium text-white">
+                  {resolvedUserId || "Resolved on submit"}
                 </p>
               </div>
             </div>
@@ -289,31 +350,46 @@ export function RecipeCreatorForm({
 
                 <label className="space-y-2">
                   <span className="text-sm font-medium text-neutral-700">
-                    User ID
+                    User email
                   </span>
                   <input
-                    value={recipe.user_id}
-                    onChange={(event) =>
-                      updateRecipeField("user_id", event.target.value)
-                    }
-                    placeholder="auth.users UUID"
+                    type="email"
+                    value={userEmail}
+                    onChange={(event) => setUserEmail(event.target.value)}
+                    placeholder="user@example.com"
                     className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
                   />
                 </label>
 
                 <label className="space-y-2">
                   <span className="text-sm font-medium text-neutral-700">
-                    Product ID
+                    Product
                   </span>
-                  <input
+                  <select
                     value={recipe.product_id}
                     onChange={(event) =>
                       updateRecipeField("product_id", event.target.value)
                     }
-                    placeholder="products UUID"
                     className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
-                  />
+                  >
+                    <option value="">Select a product</option>
+                    {products.map((product) => (
+                      <option key={product.id} value={product.id}>
+                        {product.name}
+                      </option>
+                    ))}
+                  </select>
                 </label>
+
+                <div className="rounded-2xl bg-neutral-50 p-4 text-sm text-neutral-600 sm:col-span-2">
+                  <p className="font-medium text-neutral-800">
+                    Resolved user id
+                  </p>
+                  <p className="mt-1 break-all">
+                    {resolvedUserId ||
+                      "This will be filled from profiles.email on submit."}
+                  </p>
+                </div>
 
                 <div className="rounded-2xl bg-neutral-50 p-4 text-sm text-neutral-600 sm:col-span-2">
                   <p className="font-medium text-neutral-800">System fields</p>

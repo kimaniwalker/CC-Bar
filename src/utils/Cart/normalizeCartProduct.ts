@@ -3,6 +3,7 @@ import {
   Product,
   ProductOptionGroups,
   ProductOptions,
+  RecipeIngredientCartItem,
 } from "@/types/Product";
 
 type SelectedOption = {
@@ -19,6 +20,9 @@ type NormalizeOptions = {
   product_option_groups?: (ProductOptionGroups & {
     product_options: ProductOptions[];
   })[];
+  recipe_id?: string;
+  recipe_name?: string;
+  recipe_ingredients?: RecipeIngredientCartItem[];
 };
 
 export const normalizeCartProduct = (
@@ -36,6 +40,13 @@ export const normalizeCartProduct = (
     product_option_groups:
       options?.product_option_groups ??
       (isCartProduct ? product.product_option_groups : undefined),
+    recipe_id:
+      options?.recipe_id ?? (isCartProduct ? product.recipe_id : undefined),
+    recipe_name:
+      options?.recipe_name ?? (isCartProduct ? product.recipe_name : undefined),
+    recipe_ingredients:
+      options?.recipe_ingredients ??
+      (isCartProduct ? product.recipe_ingredients : undefined),
   } as CartProduct;
 };
 
@@ -65,8 +76,14 @@ export const calculateProductPrice = (product: CartProduct): number => {
 
 // Helper to generate a unique cart key for products with different options
 export const getCartProductKey = (product: CartProduct): string => {
-  if (!product.selected_options) {
-    return product.sku;
+  const recipeKey = product.recipe_id
+    ? `__recipe:${encodeURIComponent(product.recipe_id)}`
+    : "";
+  if (
+    !product.selected_options ||
+    (product.recipe_id && Object.keys(product.selected_options).length === 0)
+  ) {
+    return `${product.sku}${recipeKey}`;
   }
 
   // Create a unique key based on SKU + selected options
@@ -80,7 +97,7 @@ export const getCartProductKey = (product: CartProduct): string => {
     })
     .join("|");
 
-  return `${product.sku}__${optionsKey}`;
+  return `${product.sku}${recipeKey}__${optionsKey}`;
 };
 
 // Helper to format selected options for display
@@ -93,11 +110,7 @@ export const formatSelectedOptions = (product: CartProduct): string => {
       .join(" ");
   };
 
-  if (!product.selected_options) {
-    return "";
-  }
-
-  return Object.values(product.selected_options)
+  const options = Object.values(product.selected_options ?? {})
     .map((option) => {
       const names = Array.isArray(option.optionName)
         ? option.optionName.join(", ")
@@ -105,6 +118,8 @@ export const formatSelectedOptions = (product: CartProduct): string => {
       return `${formatName(option.groupName)}: ${names}`;
     })
     .join(" • ");
+
+  return [product.recipe_name, options].filter(Boolean).join(" • ");
 };
 
 // Helper to check if two cart products are the same (including options)
@@ -112,7 +127,11 @@ export const isSameCartProduct = (
   product1: CartProduct,
   product2: CartProduct,
 ): boolean => {
-  if (product1.sku !== product2.sku) return false;
+  if (
+    product1.sku !== product2.sku ||
+    product1.recipe_id !== product2.recipe_id
+  )
+    return false;
 
   const options1 = product1.selected_options || {};
   const options2 = product2.selected_options || {};

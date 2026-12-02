@@ -224,6 +224,23 @@ function formatLineItems(cart: Cart) {
       });
     }
 
+    if (item.recipe_id) metadata.recipe_id = item.recipe_id;
+    if (item.recipe_name) metadata.recipe_name = item.recipe_name;
+
+    if (item.recipe_ingredients?.length) {
+      item.recipe_ingredients.forEach((ingredient, index) => {
+        const key = `recipe_ingredient_${index + 1}`;
+        metadata[key] = [
+          ingredient.name,
+          ingredient.type,
+          ingredient.unit,
+          `${ingredient.percentage}%`,
+        ]
+          .filter(Boolean)
+          .join(" | ");
+      });
+    }
+
     if (item.custom_message) {
       metadata["custom_message"] = item.custom_message;
     }

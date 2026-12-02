@@ -57,8 +57,14 @@ export async function validateStock(cart: Cart) {
       continue;
     }
 
-    if (!product || product.stock < item.quantity) {
-      errors.push(formatStockError(item, product?.stock ?? 0));
+    const totalQuantity = cart.reduce(
+      (total, other) => (other.id === item.id ? total + other.quantity : total),
+      0,
+    );
+    const otherQuantity = totalQuantity - item.quantity;
+    const availableForItem = Math.max(0, (product?.stock ?? 0) - otherQuantity);
+    if (!product || availableForItem < item.quantity) {
+      errors.push(formatStockError(item, availableForItem));
     }
   }
 
