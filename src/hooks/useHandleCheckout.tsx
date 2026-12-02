@@ -58,14 +58,10 @@ function formatReservationsLineItems(
   activities: string[],
   addOns: string[],
   eventName = "CC BAR Creative Experience",
-  eventType: CheckoutType = CheckoutType.RESERVATION,
 ) {
   const lineItems = [];
 
-  const description =
-    eventType === CheckoutType.COFFEE_WITH_JOE
-      ? `${data.guests} ${data.guests > 1 ? "guests" : "guest"} • ${data.date} at ${data.time}`
-      : `${data.guests} ${data.guests > 1 ? "guests" : "guest"} • ${data.date} at ${data.time} • Includes 2 activities per person`;
+  const description = `${data.guests} ${data.guests > 1 ? "guests" : "guest"} • ${data.date} at ${data.time} • Includes 2 activities per person`;
 
   // Base Package
   lineItems.push({
@@ -149,7 +145,6 @@ function formatReservationsData({
       ReservationsFormData.activities || [],
       ReservationsFormData.addOns || [],
       eventName || "CC BAR Creative Experience",
-      eventType,
     ),
     mode: "payment" as Stripe.Checkout.SessionCreateParams.Mode,
     metadata: formatReservationsMetadata(ReservationsFormData, eventType),

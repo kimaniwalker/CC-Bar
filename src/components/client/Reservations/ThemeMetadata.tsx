@@ -2,14 +2,12 @@
 export enum ReservationTheme {
   DateNight = "date-night",
   KidsNight = "kids-night",
-  CoffeeWithJoe = "coffee-with-joe",
 }
 
 // ✅ Or use const assertion (more modern approach)
 export const RESERVATION_THEMES = {
   DATE_NIGHT: "date-night",
   KIDS_NIGHT: "kids-night",
-  COFFEE_WITH_JOE: "coffee-with-joe",
 } as const;
 
 // ✅ Extract type from the values
@@ -69,27 +67,6 @@ export const THEME_METADATA: Record<ReservationThemeType, ThemeMetadata> = {
       "BYOB date night",
       "couples workshop Helena",
       "romantic things to do Helena",
-    ],
-  },
-  [RESERVATION_THEMES.COFFEE_WITH_JOE]: {
-    title: "Join Joe Lockett for Coffee, No Suga! | Candle Cow Bar Helena, AL",
-    description:
-      "Join Joe Lockett for Coffee, No Suga! An intimate evening of candle-making, honest conversations about love, dating after 50, and new beginnings. Create a candle and name your next chapter.",
-    openGraph: {
-      title: "Coffee, No Suga! with Joe Lockett",
-      description:
-        "An intimate evening of candle-making, honest conversations about love, dating after 50, and new beginnings. Create a candle and name your next chapter.",
-      images: "https://www.candlecowbar.com/joe-lockett.png",
-    },
-    keywords: [
-      "Coffee, No Suga!",
-      "Joe Lockett",
-      "dating after 50",
-      "love and dating conversations",
-      "candle making event Helena AL",
-      "intimate evening event",
-      "ticketed candle event",
-      "new beginnings event",
     ],
   },
 };

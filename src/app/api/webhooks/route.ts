@@ -43,10 +43,7 @@ export async function POST(req: Request) {
         const { type } = session.metadata || {};
         console.log("Checkout session completed:", session.id, "Type:", type);
 
-        if (
-          type === CheckoutType.RESERVATION ||
-          type === CheckoutType.COFFEE_WITH_JOE
-        ) {
+        if (type === CheckoutType.RESERVATION) {
           await handleReservationCheckout(session);
           break;
         }
