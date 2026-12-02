@@ -175,14 +175,13 @@ export const LandingPageForm = ({
 
   const pricing = calculatePricing();
 
-  // ✅ FIRST ACTIVITY ALWAYS INCLUDED
-  const calculateAdditionalActivitiesCost = () => {
+  const calculateAdditionalActivitiesCostPerPerson = () => {
     // Ensure selectedActivities is an array
-    if (!Array.isArray(selectedActivities) || selectedActivities.length <= 1) {
+    if (!Array.isArray(selectedActivities) || selectedActivities.length <= 2) {
       return 0;
     }
 
-    // Exclude first activity (always included)
+    // The first two activities are included.
     const additionalActivities = selectedActivities.slice(2);
 
     return additionalActivities.reduce((total, activity) => {
@@ -205,7 +204,10 @@ export const LandingPageForm = ({
     }, 0);
   };
 
-  const additionalActivitiesCost = calculateAdditionalActivitiesCost();
+  const additionalActivitiesCostPerPerson =
+    calculateAdditionalActivitiesCostPerPerson();
+  const additionalActivitiesCost =
+    additionalActivitiesCostPerPerson * numberOfGuests;
   const addOnsCost = calculateAddOnsCost();
 
   // ✅ TOTAL AMOUNT CHARGED UPFRONT
@@ -259,7 +261,7 @@ export const LandingPageForm = ({
       ReservationsFormData: reservation,
       user_id: user?.id,
       total: totalAmount,
-      additionalActivitiesCost: additionalActivitiesCost,
+      additionalActivitiesCost: additionalActivitiesCostPerPerson,
       addOnsCost: addOnsCost,
       basePrice: pricing.basePrice,
     });
@@ -793,7 +795,8 @@ export const LandingPageForm = ({
                     const activityInfo = Activities.find(
                       (a) => a.label === activity,
                     );
-                    const isIncluded = index === 0 || index === 1; // First activity always included
+                    const activityPrice = activityInfo?.price ?? 0;
+                    const isIncluded = index < 2;
                     return (
                       <div
                         key={activity}
@@ -807,8 +810,18 @@ export const LandingPageForm = ({
                             </span>
                           )}
                         </Text>
-                        <Text size="sm" className="font-semibold">
-                          {isIncluded ? "Included" : `+$${activityInfo?.price}`}
+                        <Text size="sm" className="font-semibold text-right">
+                          {isIncluded ? (
+                            "Included"
+                          ) : (
+                            <>
+                              +${activityPrice * numberOfGuests}
+                              <span className="block text-xs text-white/50">
+                                (${activityPrice}/person × {numberOfGuests}{" "}
+                                {numberOfGuests === 1 ? "guest" : "guests"})
+                              </span>
+                            </>
+                          )}
                         </Text>
                       </div>
                     );

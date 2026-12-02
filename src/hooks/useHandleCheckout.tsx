@@ -81,7 +81,7 @@ function formatReservationsLineItems(
     lineItems.push({
       price_data: {
         currency: "usd",
-        unit_amount: additionalActivitiesCost * 100,
+        unit_amount: additionalActivitiesCost * data.guests * 100,
         product_data: {
           name: "Additional Activities",
           description: activities.slice(2).join(", "),
