@@ -1,7 +1,6 @@
 import { OrderItem } from "@/types/Orders";
 import { Product } from "@/types/Product";
 import Image from "next/image";
-import { AddToCartPillButton } from "./AddToCartPillButton";
 import { ProductHeartButton } from "../Favorites/ProductHeartButton";
 import { Text } from "@/components/ds/Text";
 
@@ -59,7 +58,6 @@ export const OrderDetailsProducts = ({
                   <Text size="sm" className="mt-1 text-sm text-neutral-600">
                     {product.sku}
                   </Text>
-                  <AddToCartPillButton product={product} />
                 </div>
                 <div className="flex justify-between">
                   <Text

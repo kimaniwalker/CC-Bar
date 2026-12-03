@@ -45,13 +45,7 @@ export const OrderDetailsHeader = ({
         </div>
       </div>
 
-      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-        <button className="rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium transition hover:bg-neutral-100">
-          <Text size="sm" as="span">
-            Reorder
-          </Text>
-        </button>
-      </div>
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center"></div>
     </div>
   );
 };

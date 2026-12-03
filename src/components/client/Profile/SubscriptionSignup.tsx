@@ -30,7 +30,7 @@ export const SubscriptionSignup = () => {
             <span className="text-xs text-purple-700">✓</span>
           </div>
           <Text size="sm" className="leading-relaxed text-neutral-700">
-            <span className="font-medium">15% off</span> all orders
+            <span className="font-medium">20% off</span> all orders
           </Text>
         </div>
         <div className="flex items-start gap-3">

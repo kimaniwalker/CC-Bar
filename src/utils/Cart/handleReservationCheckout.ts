@@ -60,7 +60,7 @@ export async function handleReservationCheckout(
         await handleUpdateOrder({
           order: {
             stripe_payment_intent_id: session.payment_intent as string,
-            status: ORDER_STATUS.PARTIALLY_PAID,
+            status: ORDER_STATUS.PAID,
             total: session.amount_total ?? 0,
             ...(session.client_reference_id !== "guest" && {
               user_id: session.client_reference_id ?? "",
