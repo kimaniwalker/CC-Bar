@@ -8,6 +8,7 @@ type ProductPriceProps = {
   product_option_groups?: (ProductOptionGroups & {
     product_options: ProductOptions[];
   })[];
+  hidePrice?: boolean;
 };
 
 export const ProductPrice = ({
@@ -15,6 +16,7 @@ export const ProductPrice = ({
   sale_price,
   on_sale,
   product_option_groups,
+  hidePrice,
 }: ProductPriceProps) => {
   // Calculate base price
   const basePrice = on_sale && sale_price ? sale_price : price;
@@ -39,9 +41,11 @@ export const ProductPrice = ({
       // Show range when there are different prices
       return (
         <div className="flex items-baseline gap-1">
-          <Text size="md" className="font-bold">
-            Starting at ${minPrice / 100}
-          </Text>
+          {hidePrice ? null : (
+            <Text size="md" className="font-bold">
+              Starting at ${minPrice / 100}
+            </Text>
+          )}
           {on_sale && (
             <Text size="sm" className="text-gray-500 line-through ml-2">
               ${price / 100}

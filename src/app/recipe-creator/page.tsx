@@ -1,4 +1,5 @@
 import type { Ingredients, Recipes } from "@/types/Recipes";
+import { Suspense } from "react";
 import { RecipeCreatorForm } from "@/components/client/Recipes/RecipeCreatorForm";
 
 type IngredientDraft = Ingredients & {
@@ -31,9 +32,18 @@ function createInitialIngredient(): IngredientDraft {
 
 export default function RecipeCreatorPage() {
   return (
-    <RecipeCreatorForm
-      initialRecipe={createInitialRecipe()}
-      initialIngredient={createInitialIngredient()}
-    />
+    <Suspense
+      fallback={
+        <div
+          className="min-h-screen animate-pulse bg-neutral-50"
+          aria-hidden="true"
+        />
+      }
+    >
+      <RecipeCreatorForm
+        initialRecipe={createInitialRecipe()}
+        initialIngredient={createInitialIngredient()}
+      />
+    </Suspense>
   );
 }

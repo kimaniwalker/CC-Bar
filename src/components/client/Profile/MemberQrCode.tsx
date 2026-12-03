@@ -2,7 +2,7 @@
 
 import { Text } from "@/components/ds/Text";
 import { useUser } from "../Auth/AuthContext";
-import { QrCode, Download, Share2 } from "lucide-react";
+import { QrCode } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import QRCodeStyling from "qr-code-styling";
 import { useMediaQuery } from "react-responsive";
@@ -10,7 +10,6 @@ import { useMediaQuery } from "react-responsive";
 export function MemberQRCode() {
   const { user } = useUser();
   const qrCodeRef = useRef<HTMLDivElement>(null);
-  const [qrCode, setQrCode] = useState<QRCodeStyling | null>(null);
   const [mounted, setMounted] = useState(false);
   const isMobile = useMediaQuery({ maxWidth: 767 });
 
@@ -23,13 +22,13 @@ export function MemberQRCode() {
   }, []);
 
   useEffect(() => {
-    if (!user?.id || !qrCodeRef.current || !mounted) return;
+    if (!user?.email || !qrCodeRef.current || !mounted) return;
 
     // Responsive size: smaller on mobile
     const size = isMobile ? 240 : 280;
 
     // Create full URL for POS page with user_id
-    const posUrl = `${baseUrl}/pos?user_id=${user.id}`;
+    const posUrl = `${baseUrl}/recipe-creator?email=${user.email}`;
 
     const qr = new QRCodeStyling({
       width: size,
@@ -65,41 +64,7 @@ export function MemberQRCode() {
 
     qrCodeRef.current.innerHTML = "";
     qr.append(qrCodeRef.current);
-    setQrCode(qr);
-  }, [user?.id, isMobile, mounted, baseUrl]);
-
-  const handleDownload = () => {
-    if (!qrCode) return;
-    qrCode.download({
-      name: "member-qr-code",
-      extension: "png",
-    });
-  };
-
-  const handleShare = async () => {
-    if (!qrCode) return;
-
-    try {
-      const blob = await qrCode.getRawData("png");
-      if (!blob) return;
-
-      const file = new File([blob], "member-qr-code.png", {
-        type: "image/png",
-      });
-
-      if (navigator.share && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          title: "My Member QR Code",
-          text: "Scan this code at checkout",
-          files: [file],
-        });
-      } else {
-        handleDownload();
-      }
-    } catch (error) {
-      console.error("Error sharing QR code:", error);
-    }
-  };
+  }, [user?.email, isMobile, mounted, baseUrl]);
 
   // Don't render until mounted to prevent hydration issues
   if (!mounted) {
@@ -148,25 +113,6 @@ export function MemberQRCode() {
         <Text size="sm" className="break-all font-mono font-semibold">
           {user?.id?.slice(0, 13).toUpperCase()}
         </Text>
-      </div>
-
-      {/* Action Buttons */}
-      <div className="mt-4 grid grid-cols-2 gap-2 md:gap-3">
-        <button
-          onClick={handleDownload}
-          className="flex items-center justify-center gap-2 rounded-2xl border border-neutral-200 bg-white py-2.5 text-sm font-medium text-neutral-700 transition hover:bg-neutral-50 md:py-3"
-        >
-          <Download className="h-4 w-4" />
-          <span className="hidden sm:inline">Download</span>
-          <span className="sm:hidden">Save</span>
-        </button>
-        <button
-          onClick={handleShare}
-          className="flex items-center justify-center gap-2 rounded-2xl bg-black py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800 md:py-3"
-        >
-          <Share2 className="h-4 w-4" />
-          Share
-        </button>
       </div>
 
       {/* Info */}

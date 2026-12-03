@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useState, useTransition } from "react";
 import type { Ingredients, RecipeIngredients, Recipes } from "@/types/Recipes";
 import {
@@ -13,7 +14,6 @@ const ingredientTypes: Ingredients["ingredient_type"][] = [
   "fragrance",
   "colorant",
   "carrier_oil",
-  "sugar",
 ];
 
 type IngredientDraft = Ingredients & {
@@ -89,7 +89,7 @@ function createIngredientDraft(): IngredientDraft {
     name: "",
     ingredient_type: "fragrance",
     stock: 0,
-    unit: "oz",
+    unit: "percent",
     cost: 0,
     active: true,
     created_at: new Date().toISOString(),
@@ -118,6 +118,8 @@ export function RecipeCreatorForm({
   initialRecipe,
   initialIngredient,
 }: RecipeCreatorFormProps) {
+  const searchParams = useSearchParams();
+  const queryEmail = searchParams.get("email");
   const [recipe, setRecipe] = useState<Recipes>(initialRecipe);
   const [userEmail, setUserEmail] = useState("");
   const [resolvedUserId, setResolvedUserId] = useState("");
@@ -139,6 +141,14 @@ export function RecipeCreatorForm({
       setIngredients([createIngredientDraft()]);
     }
   }, [initialIngredient.id, initialRecipe.id]);
+
+  useEffect(() => {
+    const email = queryEmail?.trim();
+
+    if (email) {
+      setUserEmail((currentEmail) => currentEmail || email);
+    }
+  }, [queryEmail]);
 
   useEffect(() => {
     let isActive = true;
@@ -490,24 +500,6 @@ export function RecipeCreatorForm({
 
                       <label className="space-y-2">
                         <span className="text-sm font-medium text-neutral-700">
-                          Stock
-                        </span>
-                        <input
-                          value={ingredient.stock}
-                          onChange={(event) =>
-                            updateIngredientField(
-                              index,
-                              "stock",
-                              Number(event.target.value),
-                            )
-                          }
-                          placeholder="12"
-                          className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
-                        />
-                      </label>
-
-                      <label className="space-y-2">
-                        <span className="text-sm font-medium text-neutral-700">
                           Unit
                         </span>
                         <input
@@ -519,35 +511,14 @@ export function RecipeCreatorForm({
                               event.target.value,
                             )
                           }
-                          placeholder="oz"
+                          placeholder="percentage"
                           className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
                         />
                       </label>
 
                       <label className="space-y-2">
                         <span className="text-sm font-medium text-neutral-700">
-                          Cost
-                        </span>
-                        <input
-                          type="number"
-                          min="0"
-                          step="0.01"
-                          value={ingredient.cost}
-                          onChange={(event) =>
-                            updateIngredientField(
-                              index,
-                              "cost",
-                              Number(event.target.value),
-                            )
-                          }
-                          placeholder="0.00"
-                          className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
-                        />
-                      </label>
-
-                      <label className="space-y-2">
-                        <span className="text-sm font-medium text-neutral-700">
-                          Recipe percentage
+                          Amount
                         </span>
                         <input
                           type="number"
