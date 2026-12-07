@@ -35,13 +35,6 @@ export const BLOCKED_AVAILABILITY: BlockedAvailability[] = [
 
   {
     type: "timeRange",
-    date: "2026-11-21",
-    startTime: "12:00:00",
-    endTime: "19:00:00",
-    reason: "Unavailable",
-  },
-  {
-    type: "timeRange",
     date: "2026-12-17",
     startTime: "17:00:00",
     endTime: "19:00:00",
@@ -66,6 +59,14 @@ export const BLOCKED_AVAILABILITY: BlockedAvailability[] = [
     date: "2026-12-18",
     afterTime: "18:00:00",
     reason: "Krystyna Friendsmas Event",
+  },
+
+  {
+    type: "timeRange",
+    date: "2027-01-16",
+    startTime: "13:00:00",
+    endTime: "17:00:00",
+    reason: "Tiffany Chess Private Booking",
   },
 
   // Block all Sundays (dayOfWeek 0 = Sunday)
