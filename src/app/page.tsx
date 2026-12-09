@@ -5,6 +5,7 @@ import { TrustBanner } from "@/components/client/Home/TrustBanner";
 import ProductGridSkeleton from "@/components/client/Shop/ProductGridSkeleton";
 import FeaturedProducts from "@/components/server/FeaturedProducts";
 import { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
@@ -58,6 +59,20 @@ export default function Home() {
     <>
       <HomePageBanner />
       <TrustBanner />
+      <section className="bg-[#eeefe8] px-5 py-12 text-center sm:px-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#697766]">
+          The featured edit
+        </p>
+        <h2 className="mt-3 font-serif text-3xl text-[#22241f] sm:text-4xl">
+          Discover a little everyday luxury.
+        </h2>
+        <Link
+          href="/featured"
+          className="mt-5 inline-block border-b border-[#242a22] pb-1 text-sm font-semibold text-[#242a22] transition-colors hover:text-[#697766] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#242a22]"
+        >
+          Explore the featured product
+        </Link>
+      </section>
       <Suspense fallback={<ProductGridSkeleton />}>
         <div className="my-12">
           <FeaturedProducts heading="(BYO) - Build Your Own" />

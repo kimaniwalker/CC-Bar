@@ -76,25 +76,25 @@ export const BLOCKED_AVAILABILITY: BlockedAvailability[] = [
   {
     type: "time",
     dayOfWeek: 1,
-    beforeTime: "17:00:00",
+    beforeTime: "12:00:00",
     reason: "Unavailable before 5 PM",
   },
   {
     type: "time",
     dayOfWeek: 2,
-    beforeTime: "17:00:00",
+    beforeTime: "12:00:00",
     reason: "Unavailable before 5 PM",
   },
   {
     type: "time",
     dayOfWeek: 3,
-    beforeTime: "17:00:00",
+    beforeTime: "12:00:00",
     reason: "Unavailable before 5 PM",
   },
   {
     type: "time",
     dayOfWeek: 4,
-    beforeTime: "17:00:00",
+    beforeTime: "12:00:00",
     reason: "Unavailable before 5 PM",
   },
 ];
