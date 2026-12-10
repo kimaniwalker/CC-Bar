@@ -60,6 +60,7 @@ Paths below are relative to the repository root.
 | Block evaluation                              | `src/utils/Reservations/isAvailable.ts`                        |
 | Final capacity check                          | `src/utils/Reservations/validateAvailableTimeslots.ts`         |
 | Public availability API                       | `src/app/api/reservations/check_availability/route.ts`          |
+| Protected rescheduling API                    | `src/app/api/reservations/reschedule/route.ts`                 |
 | Checkout line items and metadata              | `src/hooks/useHandleCheckout.tsx`                              |
 | Checkout Session creation                     | `src/utils/Reservations/checkout.ts`                           |
 | Signed Stripe webhook routing                 | `src/app/api/webhooks/route.ts`                                |
@@ -231,6 +232,34 @@ Invalid JSON returns HTTP 400; request fields are not validated, so missing or
 invalid values may produce misleading results or errors. A discovery error or
 an exception returns 503 with an `error` field. Responses are not cached. The
 count is a snapshot from discovery, and this check is not a hold.
+
+## Rescheduling API
+
+`POST /api/reservations/reschedule` requires the `x-reservation-secret` header
+to match the configured route secret. It accepts the current reservation
+timestamp, an email or phone (if both are provided, both must match), and the
+new date and timestamp:
+
+```json
+{
+  "current_datetime": "2027-01-07T23:00:00Z",
+  "email": "guest@example.com",
+  "date": "2027-01-08",
+  "slot": "2027-01-08T23:00:00Z"
+}
+```
+
+Only future reservations may be moved. The destination must be offered by
+discovery and have capacity for the reservation's stored `guest` count. The
+route updates only `datetime` and returns `reservation_id` and `datetime`.
+It does not send an email or modify Stripe or order data. Matching is exact
+after trimming the provided contact; phone-format variations do not match.
+The current timestamp must include a timezone. No match returns 404; multiple
+matching reservations return 409 rather than choosing one. The shared secret
+authorizes the caller; matching contact information does not verify customer
+identity.
+The update checks that the original timestamp is unchanged, but availability
+checking and updating are not atomic against other bookings.
 
 ## Procedure for related changes
 
