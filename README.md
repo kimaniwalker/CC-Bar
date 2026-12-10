@@ -19,9 +19,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 The featured-product landing page is available at `/featured` and is linked from
-the home page. Its product details are currently preview data in
-`src/app/featured/page.tsx`; the shop links lead to the live catalog rather than
-adding the preview product to the cart.
+the home page. Its editorial content and featured product ID are configured in
+`src/app/featured/page.tsx`; price, options, stock, and cart data come from the
+live catalog.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 

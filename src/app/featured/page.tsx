@@ -1,7 +1,11 @@
 import { ArrowDown, ArrowRight, Droplets, Sparkles, Sun } from "lucide-react";
+import { ProductAddToCart } from "@/components/client/Shop/ProductAddToCart";
+import { ProductWithOptions } from "@/types/Product";
+import { createClient } from "@/utils/supabase/server";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Featured Product | Candle Cow Bar",
@@ -9,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 const featuredProduct = {
+  id: "558b5c2d-8f2d-4fc4-b359-c6c45487c897",
   name: "Isla No. 7",
   category: "Whipped body butter",
   description:
@@ -17,6 +22,28 @@ const featuredProduct = {
   imageAlt: "Jars of Isla No. 7 whipped body butter",
   notes: ["Coconut", "Minty lime", "Verbena"],
 };
+
+async function FeaturedPurchase() {
+  const supabase = await createClient();
+  const { data: product, error } = await supabase
+    .from("products")
+    .select("*, product_option_groups (*, product_options (*))")
+    .eq("id", featuredProduct.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Error fetching featured product:", error);
+    throw new Error("Failed to fetch featured product");
+  }
+
+  return product ? (
+    <ProductAddToCart product={product as ProductWithOptions} />
+  ) : (
+    <p className="text-sm text-[#66695f]">
+      This featured product is currently unavailable.
+    </p>
+  );
+}
 
 export default function FeaturedPage() {
   return (
@@ -46,6 +73,18 @@ export default function FeaturedPage() {
             {featuredProduct.description}
           </p>
 
+          <div className="mt-6 max-w-md">
+            <Suspense
+              fallback={
+                <p className="text-sm text-[#66695f]">
+                  Loading product availability...
+                </p>
+              }
+            >
+              <FeaturedPurchase />
+            </Suspense>
+          </div>
+
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/shop"
@@ -60,10 +99,6 @@ export default function FeaturedPage() {
               The details <ArrowDown size={16} aria-hidden="true" />
             </Link>
           </div>
-          <p className="mt-5 text-xs leading-5 text-[#777a70]">
-            Featured product preview. Explore the shop for current products and
-            availability.
-          </p>
         </div>
 
         <div className="order-1 lg:order-2">
