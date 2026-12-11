@@ -12,6 +12,8 @@ import { SubscriptionStatus } from "@/types/Subscriptions";
 import { calculateNextRenewalDate } from "@/utils/Subscriptions/calculateNextRenewalDate";
 import { handleUpdateSubscription } from "@/utils/Subscriptions/handleUpdateSubscription";
 import { getSubscriptionUserId } from "@/utils/Subscriptions/getSubscriptionUserId";
+import { createClient } from "@/utils/supabase/server";
+import { ORDER_STATUS } from "@/types/Orders";
 
 // @ts-expect-error - The stripe terminal library expects a config param here which we can ignore.
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
@@ -212,6 +214,37 @@ export async function POST(req: Request) {
             updated_at: new Date().toISOString(),
             user_id,
           });
+        }
+        break;
+      }
+
+      case "invoice.paid": {
+        const invoice = event.data.object as Stripe.Invoice;
+
+        if (invoice.metadata?.reservation_id) {
+          const supabase = await createClient();
+          const reservation_id = invoice.metadata.reservation_id;
+          console.log(`Reservation paid: ${reservation_id}`);
+          const updateQuery = supabase
+            .from("reservations")
+            .update({ payment_status: ORDER_STATUS.PARTIALLY_PAID })
+            .eq("id", reservation_id)
+            .select("id, payment_status");
+
+          const { data: updated, error: updateError } =
+            await updateQuery.maybeSingle();
+
+          if (updateError) {
+            console.error(
+              `Failed to update reservation ${reservation_id}:`,
+              updateError,
+            );
+          } else {
+            console.log(
+              `Reservation ${reservation_id} updated successfully:`,
+              updated,
+            );
+          }
         }
         break;
       }
