@@ -93,7 +93,11 @@ export async function POST(request: Request) {
     );
 
     // Immediately finalize and send
-    const finalizedInvoice = await stripe.invoices.finalizeInvoice(invoice.id);
+    const finalizedInvoice = await stripe.invoices.finalizeInvoice(
+      invoice.id,
+      {},
+      { idempotencyKey: `reservation-deposit-finalize-${key}` },
+    );
 
     return NextResponse.json({
       customer_id: customer.id,
