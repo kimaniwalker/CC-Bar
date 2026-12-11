@@ -261,6 +261,24 @@ identity.
 The update checks that the original timestamp is unchanged, but availability
 checking and updating are not atomic against other bookings.
 
+## Reservation deposit invoice API
+
+`POST /api/payments/create_invoice` requires the `x-reservation-secret` header
+matching the server's `RESERVATION_API_SECRET` and a unique `Idempotency-Key`
+header for each logical invoice request. The JSON body contains `name`, `email`,
+and `phone`. Reuse the same key and customer details when retrying, not for a
+different invoice; Stripe's idempotency retention is limited, so this is not a
+permanent deduplication guarantee.
+
+The route creates a Stripe customer, a $100 USD pending invoice item, and an
+invoice that includes pending items. It uses `send_invoice`, a seven-day due
+period from invoice creation, and `auto_advance: true`. It returns `customer_id`,
+`invoice_id`, and the current invoice `status`; finalization and email delivery are asynchronous
+and depend on Stripe configuration. Creation is not payment confirmation.
+There is currently no reservation linkage or invoice-payment reconciliation for
+this route; add verified webhook processing before using payment to update a
+reservation. Partial Stripe objects may exist if a later request fails.
+
 ## Procedure for related changes
 
 1. Identify the affected stage and read its current implementation plus direct
