@@ -23,6 +23,18 @@ the home page. Its editorial content and featured product ID are configured in
 `src/app/featured/page.tsx`; price, options, stock, and cart data come from the
 live catalog.
 
+## Retell webhook
+
+Configure `RETELL_API_KEY` with the Retell API key marked for webhook
+verification. Register `https://<your-domain>/api/retellai/webhooks` as the
+account- or agent-level webhook URL in Retell. For local testing, expose the
+local server through an HTTPS tunnel and use that public URL.
+
+The endpoint verifies the `X-Retell-Signature` against the raw request body.
+It logs the call ID for `call_analyzed` and acknowledges other events without
+processing them. It does not store transcripts or analysis. Retell may retry
+deliveries, so a call ID can appear more than once.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
