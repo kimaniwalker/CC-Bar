@@ -31,9 +31,12 @@ account- or agent-level webhook URL in Retell. For local testing, expose the
 local server through an HTTPS tunnel and use that public URL.
 
 The endpoint verifies the `X-Retell-Signature` against the raw request body.
-It logs the call ID for `call_analyzed` and acknowledges other events without
-processing them. It does not store transcripts or analysis. Retell may retry
-deliveries, so a call ID can appear more than once.
+For `call_analyzed`, it emails the call ID and complete `call_analysis`,
+including custom extraction fields, to support@candlecowbar.com using
+`SENDGRID_API_KEY`. The sender must be verified with SendGrid. It does not send
+the transcript or store the analysis. Other events are acknowledged without
+processing. Email failures return an error so Retell can retry; retries may
+result in duplicate emails.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 

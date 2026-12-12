@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Retell } from "retell-sdk";
+import { sendEmail } from "@/utils/Notifications/sendEmail";
 
 export async function POST(request: Request) {
   const apiKey = process.env.RETELL_API_KEY;
@@ -48,6 +49,56 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid call ID." }, { status: 400 });
   }
 
-  console.log("Retell call analyzed:", payload);
+  if (
+    !("call_analysis" in payload.call) ||
+    !payload.call.call_analysis ||
+    typeof payload.call.call_analysis !== "object" ||
+    Array.isArray(payload.call.call_analysis)
+  ) {
+    return NextResponse.json(
+      { error: "Invalid call analysis." },
+      { status: 400 },
+    );
+  }
+
+  if (!process.env.SENDGRID_API_KEY) {
+    console.error("Retell webhook email is not configured.");
+    return NextResponse.json(
+      { error: "Webhook email service is unavailable." },
+      { status: 503 },
+    );
+  }
+
+  const text = `Call ID: ${payload.call.call_id}\n\nCall analysis:\n${JSON.stringify(
+    payload.call.call_analysis,
+    null,
+    2,
+  )}`;
+  const escapedText = text.replace(
+    /[&<>"']/g,
+    (character) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[character] ?? character,
+  );
+  const result = await sendEmail({
+    to: "support@candlecowbar.com",
+    subject: "Retell call analysis",
+    html: `<pre style="white-space: pre-wrap">${escapedText}</pre>`,
+    text,
+  });
+
+  if (!result.success) {
+    return NextResponse.json(
+      { error: "Failed to send call analysis email." },
+      { status: 500 },
+    );
+  }
+
+  console.log("Retell call analyzed:", payload.call.call_id);
   return new Response(null, { status: 204 });
 }
