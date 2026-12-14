@@ -23,6 +23,20 @@ the home page. Its editorial content and featured product ID are configured in
 `src/app/featured/page.tsx`; price, options, stock, and cart data come from the
 live catalog.
 
+## Reservation deposit invoices
+
+`POST /api/payments/create_invoice` creates a $100 USD deposit invoice.
+Provide `dateTime` as an ISO timestamp with an explicit timezone, alongside
+the existing customer details and reservation ID. Customer-facing invoices
+include a deposit line item, the reservation date and time in America/Chicago,
+and support contact information. The amount and seven-day payment window
+are unchanged.
+
+When retrying, reuse the same `Idempotency-Key` and request details. Requests
+started before an invoice-description update can conflict with the changed
+Stripe parameters; reconcile the existing invoice rather than retrying with
+a new key and risking a duplicate.
+
 ## Retell webhook
 
 Configure `RETELL_API_KEY` with the Retell API key marked for webhook

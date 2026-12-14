@@ -47,6 +47,27 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON." }, { status: 400 });
   }
 
+  if (
+    typeof body.dateTime !== "string" ||
+    !/(?:Z|[+-]\d{2}:\d{2})$/i.test(body.dateTime) ||
+    !Number.isFinite(Date.parse(body.dateTime))
+  ) {
+    return NextResponse.json(
+      { error: "Provide dateTime as a timestamp with a timezone." },
+      { status: 400 },
+    );
+  }
+
+  const reservationDate = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  }).format(new Date(body.dateTime));
+
   const key = createHash("sha256").update(idempotencyKey).digest("hex");
   // @ts-expect-error - Stripe Terminal's bundled types incorrectly require a config.
   const stripe = new Stripe(stripeKey);
@@ -69,7 +90,7 @@ export async function POST(request: Request) {
         customer: customer.id,
         amount: DEPOSIT_AMOUNT_CENTS,
         currency: "usd",
-        description: "CC Bar Reservation Deposit " + body.dateTime,
+        description: `Candle Cow Bar reservation deposit - ${reservationDate}`,
         metadata: {
           reservation_id: body.reservation_id,
         },
@@ -84,7 +105,10 @@ export async function POST(request: Request) {
         days_until_due: 7,
         auto_advance: true,
         pending_invoice_items_behavior: "include",
-        description: "CC Bar Reservation Deposit " + body.dateTime,
+        description: "Deposit for your upcoming Candle Cow Bar reservation.",
+        custom_fields: [{ name: "Reservation date", value: reservationDate }],
+        footer:
+          "Thank you for choosing Candle Cow Bar! Questions about your reservation or this invoice? Contact support@candlecowbar.com.",
         metadata: {
           reservation_id: body.reservation_id,
         },
