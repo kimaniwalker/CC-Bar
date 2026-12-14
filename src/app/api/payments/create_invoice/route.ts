@@ -90,7 +90,7 @@ export async function POST(request: Request) {
         customer: customer.id,
         amount: DEPOSIT_AMOUNT_CENTS,
         currency: "usd",
-        description: `Candle Cow Bar reservation deposit - ${reservationDate}`,
+        description: `Candle Cow Bar Reservation Deposit - ${reservationDate}`,
         metadata: {
           reservation_id: body.reservation_id,
         },
