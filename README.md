@@ -25,6 +25,9 @@ live catalog.
 
 ## Reservation deposit invoices
 
+The [Retell reservation knowledge base](./RETELL_RESERVATIONS_KB.md) documents
+reservation tool arguments, response examples, and agent decision rules.
+
 `POST /api/payments/create_invoice` creates a $100 USD deposit invoice.
 Provide `dateTime` as an ISO timestamp with an explicit timezone, alongside
 the existing customer details and reservation ID. Customer-facing invoices

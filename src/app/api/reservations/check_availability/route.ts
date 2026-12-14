@@ -42,7 +42,10 @@ export async function POST(request: Request) {
       return response({ error: "Unable to check availability." }, 503);
     }
 
-    if (requestedSlot === undefined) {
+    if (
+      requestedSlot === undefined ||
+      (typeof requestedSlot === "string" && requestedSlot.trim() === "")
+    ) {
       return response(
         slots.map((slot) => ({
           ...slot,
