@@ -17,28 +17,16 @@ export const BLOCKED_AVAILABILITY: BlockedAvailability[] = [
   // Full day blocks
 
   {
-    type: "date",
-    date: "2026-12-19",
-    reason: "Private Booking",
-  },
-  {
-    type: "date",
-    date: "2026-12-12",
-    reason: "Dude special event & Angel Party",
-  },
-  {
-    type: "time",
-    date: "2026-12-11",
-    afterTime: "16:00:00",
-    reason: "Angel Graduation",
-  },
-
-  {
     type: "timeRange",
     date: "2026-12-17",
     startTime: "17:00:00",
     endTime: "19:00:00",
     reason: "Shemekia Bday",
+  },
+  {
+    type: "date",
+    date: "2026-12-19",
+    reason: "Private Booking",
   },
   {
     type: "timeRange",
