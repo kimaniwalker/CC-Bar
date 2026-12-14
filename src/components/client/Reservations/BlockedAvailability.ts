@@ -56,6 +56,13 @@ export const BLOCKED_AVAILABILITY: BlockedAvailability[] = [
     endTime: "17:00:00",
     reason: "Tiffany Chess Private Booking",
   },
+  {
+    type: "timeRange",
+    date: "2027-01-23",
+    startTime: "13:00:00",
+    endTime: "16:00:00",
+    reason: "Qiana Reaves",
+  },
 
   // Block all Sundays (dayOfWeek 0 = Sunday)
   { type: "time", dayOfWeek: 0, reason: "Closed Sundays" },
