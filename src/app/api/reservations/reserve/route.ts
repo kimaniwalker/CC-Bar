@@ -5,6 +5,8 @@ import { validateAvailableTimeslots } from "@/utils/Reservations/validateAvailab
 import { createClient } from "@/utils/supabase/server";
 import { ORDER_STATUS } from "@/types/Orders";
 import { ReservationSource } from "@/types/Reservations";
+import { sendEmail } from "@/utils/Notifications/sendEmail";
+import { pendingReservationEmailTemplate } from "@/utils/Notifications/pendingReservationEmailTemplate";
 const MAX_CAPACITY = 20;
 
 export async function POST(request: Request) {
@@ -111,7 +113,39 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({ reservation_id: data.id }, { status: 201 });
+    let emailStatus: "accepted" | "failed" = "failed";
+    try {
+      if (!process.env.SENDGRID_API_KEY) {
+        console.error("Reservation confirmation email is not configured.");
+      } else {
+        const content = pendingReservationEmailTemplate({
+          name: name.trim(),
+          datetime: selectedSlot.value,
+          guests: requestedGuests,
+        });
+        const result = await sendEmail({
+          to: email.trim(),
+          subject: "Your Candle Cowbar reservation",
+          ...content,
+        });
+        if (result.success) {
+          emailStatus = "accepted";
+        } else {
+          console.error("Reservation confirmation email failed:", data.id);
+        }
+      }
+    } catch (emailError) {
+      console.error(
+        "Reservation confirmation email failed:",
+        data.id,
+        emailError instanceof Error ? emailError.name : "Unknown error",
+      );
+    }
+
+    return NextResponse.json(
+      { reservation_id: data.id, email_status: emailStatus },
+      { status: 201 },
+    );
   } catch (error) {
     console.error(
       "Reservation creation failed:",

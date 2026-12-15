@@ -182,13 +182,21 @@ explicit empty value. Do not fabricate activity names.
 
 ```json
 {
-  "reservation_id": "5365cc6c-e93e-4c96-806a-d208aa6ce1bb"
+  "reservation_id": "5365cc6c-e93e-4c96-806a-d208aa6ce1bb",
+  "email_status": "accepted"
 }
 ```
 
 Save this ID in tool/conversation state for related workflows. Customers do not
 need to recite the UUID. Keep the selected timestamp too; the response does not
 include it.
+
+After creating a reservation, the server attempts a confirmation email to the
+customer. `email_status: "accepted"` means the email provider accepted the
+message, not that delivery was confirmed. `email_status: "failed"` means the
+email could not be sent; the reservation was still created. Inform the customer
+and offer team assistance without retrying reservation creation. The email says
+payment is pending and does not report 20 guests when the headcount is unknown.
 
 ### Unknown guest count
 

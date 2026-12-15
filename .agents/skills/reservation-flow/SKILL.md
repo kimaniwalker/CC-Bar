@@ -233,6 +233,18 @@ invalid values may produce misleading results or errors. A discovery error or
 an exception returns 503 with an `error` field. Responses are not cached. The
 count is a snapshot from discovery, and this check is not a hold.
 
+## Reservation creation email
+
+After `/api/reservations/reserve` inserts a pending-payment reservation, it
+attempts to send a customer confirmation using `sendEmail`. The email displays
+the selected time in Chicago and says payment is pending. An unknown headcount
+is shown as "To be confirmed", not the stored capacity placeholder of 20.
+
+The HTTP 201 response includes `reservation_id` and `email_status`: `accepted`
+means the provider accepted the message, not that it was delivered; `failed`
+means sending failed or was not configured. A failed email does not roll back
+the reservation, and callers should not retry creation merely to resend it.
+
 ## Rescheduling API
 
 `POST /api/reservations/reschedule` requires the `x-reservation-secret` header

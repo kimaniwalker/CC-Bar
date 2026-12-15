@@ -162,7 +162,10 @@ Do not ask the customer to recite the UUID.
 
 Say the reservation has been created and is pending payment. Standard creation
 does not collect the full amount or automatically create an invoice.
-Do not claim a confirmation email was sent.
+If `email_status` is `accepted`, the email provider accepted the confirmation,
+but delivery is not confirmed. If it is `failed`, explain that the reservation
+was created but the confirmation email could not be sent, and offer team
+assistance. Do not retry reservation creation to resend the email.
 
 The reservation tool has no duplicate-request protection. After a timeout or
 ambiguous failure, do not blindly repeat it: a record may already exist.
