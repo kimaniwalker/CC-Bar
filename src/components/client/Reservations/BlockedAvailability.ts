@@ -24,9 +24,10 @@ export const BLOCKED_AVAILABILITY: BlockedAvailability[] = [
     reason: "Shemekia Bday",
   },
   {
-    type: "date",
+    type: "time",
     date: "2026-12-19",
-    reason: "Private Booking",
+    afterTime: "17:00:00",
+    reason: "Private Party @ 6",
   },
   {
     type: "timeRange",
