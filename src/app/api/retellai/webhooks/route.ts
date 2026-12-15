@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Retell } from "retell-sdk";
 import { sendEmail } from "@/utils/Notifications/sendEmail";
+import { retellAnalysisEmailTemplate } from "@/utils/Notifications/retellAnalysisEmailTemplate";
 
 export async function POST(request: Request) {
   const apiKey = process.env.RETELL_API_KEY;
@@ -69,27 +70,14 @@ export async function POST(request: Request) {
     );
   }
 
-  const text = `Call ID: ${payload.call.call_id}\n\nCall analysis:\n${JSON.stringify(
-    payload.call.call_analysis,
-    null,
-    2,
-  )}`;
-  const escapedText = text.replace(
-    /[&<>"']/g,
-    (character) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      })[character] ?? character,
-  );
+  const content = retellAnalysisEmailTemplate({
+    callId: payload.call.call_id,
+    analysis: payload.call.call_analysis,
+  });
   const result = await sendEmail({
     to: "support@candlecowbar.com",
     subject: "Retell call analysis",
-    html: `<pre style="white-space: pre-wrap">${escapedText}</pre>`,
-    text,
+    ...content,
   });
 
   if (!result.success) {
