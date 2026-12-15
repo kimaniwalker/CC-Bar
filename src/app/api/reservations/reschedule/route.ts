@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import fetchAvailableTimeSlots from "@/utils/Reservations/fetchAvailableTimeSlots";
 import { validateAvailableTimeslots } from "@/utils/Reservations/validateAvailableTimeslots";
 import { createClient } from "@/utils/supabase/server";
+import { sendEmail } from "@/utils/Notifications/sendEmail";
+import { rescheduledReservationEmailTemplate } from "@/utils/Notifications/rescheduledReservationEmailTemplate";
 
 type RescheduleRequest = {
   current_datetime: string;
@@ -97,6 +99,7 @@ export async function POST(request: Request) {
       return NextResponse.json({
         reservation_id: reservation.id,
         datetime: reservation.datetime,
+        email_status: "not_sent",
       });
     }
 
@@ -120,7 +123,7 @@ export async function POST(request: Request) {
       .update({ datetime: selectedSlot.value })
       .eq("id", reservation.id)
       .eq("datetime", reservation.datetime)
-      .select("id, datetime");
+      .select("id, datetime, name, email");
 
     const { data: updated, error: updateError } =
       await updateQuery.maybeSingle();
@@ -139,9 +142,43 @@ export async function POST(request: Request) {
       );
     }
 
+    let emailStatus: "accepted" | "failed" = "failed";
+    try {
+      if (!process.env.SENDGRID_API_KEY) {
+        console.error("Reschedule confirmation email is not configured.");
+      } else if (!updated.email || !updated.name) {
+        console.error(
+          "Reschedule confirmation contact is missing:",
+          updated.id,
+        );
+      } else {
+        const content = rescheduledReservationEmailTemplate({
+          name: updated.name,
+          datetime: updated.datetime,
+        });
+        const result = await sendEmail({
+          to: updated.email.trim(),
+          subject: "Your Candle Cow Bar reservation has been rescheduled",
+          ...content,
+        });
+        if (result.success) {
+          emailStatus = "accepted";
+        } else {
+          console.error("Reschedule confirmation email failed:", updated.id);
+        }
+      }
+    } catch (emailError) {
+      console.error(
+        "Reschedule confirmation email failed:",
+        updated.id,
+        emailError instanceof Error ? emailError.name : "Unknown error",
+      );
+    }
+
     return NextResponse.json({
       reservation_id: updated.id,
       datetime: updated.datetime,
+      email_status: emailStatus,
     });
   } catch (error) {
     console.error(

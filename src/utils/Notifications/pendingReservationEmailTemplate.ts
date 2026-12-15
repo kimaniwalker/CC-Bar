@@ -1,46 +1,20 @@
+import {
+  escapeHtml,
+  formatReservationDateTime,
+} from "./reservationEmailFormatting";
+
 type PendingReservationEmailParams = {
   name: string;
   datetime: string;
   guests: number | null;
 };
 
-function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (character) => {
-    switch (character) {
-      case "&":
-        return "&amp;";
-      case "<":
-        return "&lt;";
-      case ">":
-        return "&gt;";
-      case '"':
-        return "&quot;";
-      case "'":
-        return "&#39;";
-      default:
-        return character;
-    }
-  });
-}
-
 export function pendingReservationEmailTemplate({
   name,
   datetime,
   guests,
 }: PendingReservationEmailParams) {
-  const date = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Chicago",
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(new Date(datetime));
-  const time = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Chicago",
-    hour: "numeric",
-    minute: "2-digit",
-    timeZoneName: "short",
-  }).format(new Date(datetime));
+  const { date, time } = formatReservationDateTime(datetime);
   const guestCount =
     guests === null
       ? "To be confirmed"

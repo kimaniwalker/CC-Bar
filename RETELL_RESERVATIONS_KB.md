@@ -265,7 +265,8 @@ still required.
 ```json
 {
   "reservation_id": "5365cc6c-e93e-4c96-806a-d208aa6ce1bb",
-  "datetime": "2027-01-08T23:00:00+00:00"
+  "datetime": "2027-01-08T23:00:00+00:00",
+  "email_status": "accepted"
 }
 ```
 
@@ -274,7 +275,15 @@ Only future reservations can be moved. The destination must be offered and
 fit the stored party size. Selecting the current offered time can return
 success without changing anything.
 
-The route does not change payment/order data or send confirmation email.
+After a successful change, the route attempts a confirmation email to the
+reservation's stored email address, even when lookup used a phone number.
+`email_status: "accepted"` means the provider accepted the message, not that
+delivery was confirmed. `"failed"` means the email could not be sent; the move
+still succeeded. `"not_sent"` means the selected time was unchanged and no email
+was attempted. Do not retry the move merely to resend the email; offer team
+assistance instead.
+
+The route does not change payment/order data.
 It does not verify the caller's identity by matching contact information alone.
 
 **Matching limitation:** the current route chooses the first result if more

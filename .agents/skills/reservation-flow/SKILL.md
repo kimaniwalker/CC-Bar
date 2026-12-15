@@ -263,8 +263,11 @@ new date and timestamp:
 
 Only future reservations may be moved. The destination must be offered by
 discovery and have capacity for the reservation's stored `guest` count. The
-route updates only `datetime` and returns `reservation_id` and `datetime`.
-It does not send an email or modify Stripe or order data. Matching is exact
+route updates only `datetime` and returns `reservation_id`, `datetime`, and
+`email_status`. After an update it emails the stored customer email; `accepted`
+means provider acceptance, not delivery, and `failed` means the move succeeded
+but the email failed. A no-op move returns `not_sent` without sending email.
+It does not modify Stripe or order data. Matching is exact
 after trimming the provided contact; phone-format variations do not match.
 The current timestamp must include a timezone. No match returns 404; multiple
 matching reservations return 409 rather than choosing one. The shared secret

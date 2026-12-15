@@ -248,8 +248,12 @@ Do not send a reservation ID, name, activities, or guest count to this tool.
 
 Only future bookings can move. On HTTP 200, use the returned `datetime` to confirm
 the new time and retain it for any later move.
-The tool updates only the reservation timestamp; it does not send confirmation
-email, update payment data, or change an existing invoice's displayed date.
+The tool updates only the reservation timestamp; it does not update payment
+data or change an existing invoice's displayed date. For a changed reservation,
+`email_status: "accepted"` means the email provider accepted a confirmation,
+not that delivery is confirmed. If it is `"failed"`, explain the move succeeded
+but the email could not be sent and offer team assistance. `"not_sent"` means
+the selected time was unchanged and no confirmation email was attempted.
 
 For 404, verify the original contact and timestamp. After a timeout, a 404 can
 mean the previous move succeeded; do not assume failure or blindly retry.
