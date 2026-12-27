@@ -18,19 +18,6 @@ export const BLOCKED_AVAILABILITY: BlockedAvailability[] = [
 
   {
     type: "timeRange",
-    date: "2026-12-17",
-    startTime: "17:00:00",
-    endTime: "19:00:00",
-    reason: "Shemekia Bday",
-  },
-  {
-    type: "time",
-    date: "2026-12-19",
-    afterTime: "17:00:00",
-    reason: "Private Party @ 6",
-  },
-  {
-    type: "timeRange",
     date: "2027-01-08",
     startTime: "12:00:00",
     endTime: "16:00:00",
@@ -42,12 +29,6 @@ export const BLOCKED_AVAILABILITY: BlockedAvailability[] = [
     startTime: "12:00:00",
     endTime: "17:00:00",
     reason: "Jonquil Private Booking",
-  },
-  {
-    type: "time",
-    date: "2026-12-18",
-    afterTime: "18:00:00",
-    reason: "Krystyna Friendsmas Event",
   },
 
   {

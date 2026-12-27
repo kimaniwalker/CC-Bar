@@ -56,10 +56,6 @@ export const OrdersContent = ({
             View recent purchases and shipment updates.
           </Text>
         </div>
-
-        <button className="self-start text-sm font-medium text-neutral-900 underline-offset-2 hover:underline sm:self-auto">
-          View All →
-        </button>
       </div>
 
       {/* Orders List */}

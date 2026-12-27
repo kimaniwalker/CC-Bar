@@ -6,8 +6,6 @@ import Link from "next/link";
 export const ProfileMobileTabs = () => {
   const navItems = [
     { key: "overview", label: "Overview" },
-    { key: "orders", label: "Orders" },
-    { key: "favorites", label: "Favorites" },
     { key: "profile", label: "Profile" },
   ];
 

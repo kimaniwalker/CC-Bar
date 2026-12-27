@@ -37,8 +37,6 @@ export default function ProfileOverviewPage({ section }: { section?: string }) {
                   <Favorites />
                 </>
               )}
-              {section === PROFILE_SECTIONS.ORDERS && <Orders />}
-              {section === PROFILE_SECTIONS.FAVORITES && <Favorites />}
               {section === PROFILE_SECTIONS.PROFILE && (
                 <>
                   {/* QR Code & Quick Actions */}

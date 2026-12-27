@@ -1,7 +1,6 @@
 import { getUser } from "@/utils/User/getUser";
 import getUserFavorites from "@/utils/Favorites/getUserFavorites";
 import Image from "next/image";
-import { AddToCartPillButton } from "../Orders/AddToCartPillButton";
 import { ProductHeartButton } from "../Favorites/ProductHeartButton";
 import { Text } from "@/components/ds/Text";
 import { Heart } from "lucide-react";
@@ -10,6 +9,11 @@ export const Favorites = async () => {
   const user = await getUser();
   const favorites = await getUserFavorites(user?.id);
   const hasFavorites = favorites.length > 0;
+  const price = (item: { products: { price: number } }) =>
+    (item.products.price / 100).toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD",
+    });
 
   return (
     <section className="rounded-3xl bg-white p-6 shadow-sm">
@@ -21,12 +25,6 @@ export const Favorites = async () => {
               <Text size="xl" className="text-xl font-semibold">
                 Favorites
               </Text>
-
-              <button className="text-sm font-medium text-neutral-900 hover:underline">
-                <Text as="span" size="sm">
-                  View All
-                </Text>
-              </button>
             </div>
             <Text size="sm" className="mt-1 text-sm text-neutral-500">
               Products you&apos;ve saved for later.
@@ -81,12 +79,8 @@ export const Favorites = async () => {
                 </Text>
                 <div className="flex justify-between items-baseline">
                   <Text size="sm" className="mt-1 text-sm text-neutral-500">
-                    {item.products.price.toLocaleString("en-US", {
-                      style: "currency",
-                      currency: "USD",
-                    })}
+                    {price(item)}
                   </Text>
-                  <AddToCartPillButton product={item.products} />
                 </div>
               </div>
             </div>
