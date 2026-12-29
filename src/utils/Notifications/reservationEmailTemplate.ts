@@ -157,7 +157,8 @@ export function reservationEmailTemplate({
                           <td style="padding:16px 20px;">
                             <p style="margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#d97706;">Cancellation Policy</p>
                             <p style="margin:0;font-size:13px;color:#666666;line-height:1.6;">
-                              Cancellations made at least 24 hours in advance will receive a full refund. Cancellations within 24 hours are non-refundable.
+                              Cancellations made at least 48 hours before your scheduled reservation time will receive a full refund. Refunds for cancellations made less than 48 hours in advance are at Candle Cow Bar's discretion and are not guaranteed.
+                              <a href="https://www.candlecowbar.com/cancellation-policy" style="color:#d97706;text-decoration:underline;">Read our cancellation policy.</a>
                             </p>
                           </td>
                         </tr>

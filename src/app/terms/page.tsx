@@ -1,5 +1,6 @@
 import { Text } from "@/components/ds/Text";
 import { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions | Candle Cow Bar",
@@ -75,8 +76,17 @@ export default function TermsPage() {
           Reservations for Candle Cow Bar candle-making classes and experiences
           require accurate customer information and payment of any required
           deposits. Deposits may be non-refundable depending on the cancellation
-          policy associated with the reservation. Cancellations must be made at
-          least 24 hours in advance for a full refund.
+          policy associated with the reservation. Cancellations made at least 48
+          hours before the scheduled reservation time receive a full refund.
+          Refunds for cancellations made less than 48 hours in advance are at
+          Candle Cow Bar&apos;s discretion and are not guaranteed. See our{" "}
+          <Link
+            href="/cancellation-policy"
+            className="underline hover:text-neutral-600"
+          >
+            cancellation policy
+          </Link>{" "}
+          for cancellation and rescheduling information.
         </Text>
       </section>
 

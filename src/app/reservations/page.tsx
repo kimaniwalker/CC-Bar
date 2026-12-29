@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { LandingPageForm } from "@/components/client/Reservations/LandingPageForm";
 import { Text } from "@/components/ds/Text";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Book a Candle-Making Class | Candle Cow Bar Helena, AL",
@@ -332,9 +333,14 @@ export default async function Reservations() {
                 What&apos;s your cancellation policy?
               </summary>
               <p className="text-sm sm:text-base text-neutral-600">
-                Cancel or reschedule up to 48 hours before your session for a
-                full refund. Within 48 hours, we reserve the right to forfeit
-                your reservation.
+                Cancel at least 48 hours before your session for a full refund.
+                Refunds for cancellations made less than 48 hours in advance are
+                at Candle Cow Bar&apos;s discretion and are not guaranteed.
+                Rescheduling is subject to availability. See our{" "}
+                <Link href="/cancellation-policy" className="underline">
+                  cancellation policy
+                </Link>{" "}
+                for details.
               </p>
             </details>
             <details className="bg-white rounded-lg p-4 sm:p-6 cursor-pointer">

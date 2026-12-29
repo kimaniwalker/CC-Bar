@@ -138,6 +138,12 @@ an unavailable message and does not preserve every RPC failure reason.
 
 ## Checkout and confirmation
 
+- The `/cancellation-policy` page states that cancellations at least 48 hours
+  before the reservation receive a full refund. Refunds for later cancellations
+  are at Candle Cow Bar's discretion and are not guaranteed. Rescheduling is
+  subject to availability. Keep the reservation FAQ, booking form, terms,
+  success page, and confirmation email consistent with this policy. This is
+  customer-facing wording, not automated refund or rescheduling enforcement.
 - The form calculates pricing and uses `formatReservationsData` to construct
   line items and metadata. Reservation metadata includes the local date,
   display time, slot timestamp, guest count, contact details, activities,

@@ -210,9 +210,17 @@ const ReservationSuccess = ({
           title="Cancellation Policy"
         >
           <Text size="md" className="text-md mb-2">
-            Cancellations made at least 24 hours in advance will receive a full
-            refund. Cancellations made within 24 hours of the scheduled time
-            will forfeit the deposit.
+            Cancellations made at least 48 hours before your scheduled
+            reservation time will receive a full refund. Refunds for
+            cancellations made less than 48 hours in advance are at Candle Cow
+            Bar&apos;s discretion and are not guaranteed. Read our{" "}
+            <Link
+              href="/cancellation-policy"
+              className="underline hover:no-underline"
+            >
+              cancellation policy
+            </Link>{" "}
+            for details.
           </Text>
           <Text size="md" className="text-md mb-2">
             If you need to reschedule, please{" "}
