@@ -1,6 +1,10 @@
 import ReservationsContainer from "@/components/client/Reservations/ReservationsContainer";
-import { THEME_METADATA } from "@/components/client/Reservations/ThemeMetadata";
+import {
+  isValidTheme,
+  THEME_METADATA,
+} from "@/components/client/Reservations/ThemeMetadata";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 type Props = {
@@ -10,14 +14,12 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { theme } = await params;
-  const themeMetadata = THEME_METADATA[theme as keyof typeof THEME_METADATA];
 
-  if (!themeMetadata) {
-    return {
-      title: "Reservation Not Found | Candle Cow Bar",
-      description: "The reservation theme you're looking for doesn't exist.",
-    };
+  if (!isValidTheme(theme)) {
+    notFound();
   }
+
+  const themeMetadata = THEME_METADATA[theme];
 
   return {
     title: themeMetadata.title,

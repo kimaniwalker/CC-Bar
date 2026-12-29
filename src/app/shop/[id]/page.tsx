@@ -13,13 +13,16 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ProductDetailsContent } from "@/components/client/Shop/ProductDetailsContent";
 import { Metadata } from "next";
+import Loading from "../loading";
+
+type ProductDetailsProps = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ category: string }>;
+};
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ category: string }>;
-}): Promise<Metadata> {
+}: ProductDetailsProps): Promise<Metadata> {
   const { id: product_id } = await params;
   const productDetails = await getProductDetails(product_id);
 
@@ -42,13 +45,15 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductDetails({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ category: string }>;
-}) {
+export default function ProductDetailsPage(props: ProductDetailsProps) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <ProductDetails {...props} />
+    </Suspense>
+  );
+}
+
+async function ProductDetails({ params, searchParams }: ProductDetailsProps) {
   const { id: product_id } = await params;
   const { category: selectedCategory } = await searchParams;
 

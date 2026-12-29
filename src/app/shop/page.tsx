@@ -12,15 +12,14 @@ import { ProductFilters } from "@/components/client/Shop/ProductFilters";
 import { getProducts } from "@/utils/Shop/getProducts";
 import { Suspense } from "react";
 import { Metadata } from "next";
+import Loading from "./loading";
 
 export const metadata: Metadata = {
   title: "Shop",
   description: "Shop luxury candles, soaps, body care, and home fragrances.",
 };
 
-export default async function Page({
-  searchParams,
-}: {
+type ShopPageProps = {
   searchParams: Promise<{
     query?: string;
     category?: string;
@@ -29,7 +28,17 @@ export default async function Page({
     scent?: string;
     size?: string;
   }>;
-}) {
+};
+
+export default function Page(props: ShopPageProps) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <ShopContent {...props} />
+    </Suspense>
+  );
+}
+
+async function ShopContent({ searchParams }: ShopPageProps) {
   const params = await searchParams;
   const query = params.query ?? params.category ?? "";
   const sort = params.sort ?? "";

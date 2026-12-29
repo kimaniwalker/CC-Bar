@@ -66,6 +66,19 @@ Paths below are relative to the repository root.
 | Signed Stripe webhook routing                 | `src/app/api/webhooks/route.ts`                                |
 | Paid reservation persistence                  | `src/utils/Cart/handleReservationCheckout.ts`                  |
 
+## Themed URLs and indexing
+
+The `/reservations/[theme]` metadata function and themed container validate the
+slug with `isValidTheme` from `ThemeMetadata.tsx`. Removed or unknown themes,
+including `coffee-with-joe`, call `notFound()` instead of rendering a generic
+booking form. The standard form remains available at `/reservations`.
+
+Next.js adds `noindex` for `notFound()` responses. Before streaming, the status
+is 404; after streaming has started, it can remain 200 with not-found UI and
+`noindex`. Keep these URLs crawlable so search engines can see the removal.
+They should not appear in the sitemap. Deployment and search-index removal
+must be verified separately.
+
 ## Availability discovery and presentation
 
 1. `DatePicker` disables past dates using the browser's local calendar date and

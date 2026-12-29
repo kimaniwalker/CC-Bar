@@ -1,7 +1,7 @@
-import { RESERVATION_THEMES } from "./ThemeMetadata";
+import { isValidTheme, RESERVATION_THEMES } from "./ThemeMetadata";
 import DateNightLanding from "./DateNightLanding";
 import KidsNightLanding from "./KidsNightLanding";
-import { LandingPageForm } from "./LandingPageForm";
+import { notFound } from "next/navigation";
 
 type Props = {
   params: Promise<{ theme: string }>;
@@ -21,6 +21,11 @@ export default async function ReservationsContainer({
   searchParams,
 }: Props) {
   const { theme } = await params;
+
+  if (!isValidTheme(theme)) {
+    notFound();
+  }
+
   const search = await searchParams;
 
   const trackingData = {
@@ -32,16 +37,11 @@ export default async function ReservationsContainer({
     fbclid: getParam(search, "fbclid"),
   };
 
-  // ✅ Show specialized landing page for date-night, default form for everything else
   switch (theme) {
     case RESERVATION_THEMES.DATE_NIGHT:
       return <DateNightLanding trackingData={trackingData} />;
 
     case RESERVATION_THEMES.KIDS_NIGHT:
       return <KidsNightLanding trackingData={trackingData} />;
-
-    default:
-      // Handles all other themes (valid or invalid) with standard form
-      return <LandingPageForm theme={theme} trackingData={trackingData} />;
   }
 }
