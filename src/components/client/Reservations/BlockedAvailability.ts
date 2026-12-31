@@ -18,6 +18,13 @@ export const BLOCKED_AVAILABILITY: BlockedAvailability[] = [
 
   {
     type: "timeRange",
+    date: "2027-01-02",
+    startTime: "13:00:00",
+    endTime: "21:00:00",
+    reason: "Unavailable",
+  },
+  {
+    type: "timeRange",
     date: "2027-01-08",
     startTime: "12:00:00",
     endTime: "16:00:00",
