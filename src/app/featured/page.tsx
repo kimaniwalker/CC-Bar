@@ -7,20 +7,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
-export const metadata: Metadata = {
-  title: "Featured Product | Candle Cow Bar",
-  description: "Discover a featured body care favorite from Candle Cow Bar.",
-};
-
 const featuredProduct = {
   id: "558b5c2d-8f2d-4fc4-b359-c6c45487c897",
-  name: "Isla No. 7",
+  name: "Moo Butter",
   category: "Whipped body butter",
   description:
     "A little escape for your everyday. Meet a cloud-soft body butter inspired by sun-soaked days and slow, easy moments.",
   image: "/islano7.png",
   imageAlt: "Jars of Isla No. 7 whipped body butter",
   notes: ["Coconut", "Minty lime", "Verbena"],
+};
+
+export const metadata: Metadata = {
+  title: `${featuredProduct.name}`,
+  description:
+    "Discover a a cloud-soft body butter inspired by sun-soaked days and slow, easy moments.",
 };
 
 async function FeaturedPurchase() {
